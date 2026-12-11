@@ -1,3 +1,6 @@
+from database import kategori_persentase, kategori_perhitungan
+
+
 def ambil_kategori_persentase():
     return kategori_persentase
 

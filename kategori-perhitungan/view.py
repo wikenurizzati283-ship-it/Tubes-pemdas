@@ -1,7 +1,10 @@
+from database import kategori_perhitungan
+
+
 def tampilkan_kategori_perhitungan():
     print("\n=== KATEGORI PERHITUNGAN ===")
 
-    data = get_all_kategori_perhitungan()
+    data = kategori_perhitungan
 
     for kategori in data:
         print(f"ID         : {kategori['id']}")
@@ -10,5 +13,5 @@ def tampilkan_kategori_perhitungan():
         print("-----------------------------")
 
 
-if _name_ == "_main_":
+if __name__ == "__main__":
     tampilkan_kategori_perhitungan()

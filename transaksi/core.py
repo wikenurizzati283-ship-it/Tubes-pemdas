@@ -1,10 +1,74 @@
 from datetime import datetime
-from database import (transaksi, kategori_penyajian, metode_pembayaran,
-                      cari_data, rupiah)
-from kategori_hidangan import tampilkan_kategori
-from hidangan import tampilkan_hidangan, harga_jual
-from transaksi_detail import tambah_detail, hitung_total_detail, tampilkan_detail
-from metode_pembayaran import pilih_metode_pembayaran, hitung_biaya_metode
+from database import (
+    transaksi,
+    hidangan,
+    kategori_hidangan,
+    kategori_penyajian,
+    metode_pembayaran,
+    cari_data,
+    rupiah,
+)
+
+
+def tampilkan_kategori():
+    print("\n=== KATEGORI HIDANGAN ===")
+    for item in kategori_hidangan:
+        print(f'{item["id"]}. {item["nama"]}')
+
+
+def tampilkan_hidangan(id_kategori):
+    print("\n=== DAFTAR HIDANGAN ===")
+    for menu in hidangan:
+        if menu["active"] and menu["id_kategori"] == id_kategori:
+            print(f'{menu["id"]}. {menu["nama"]} | {rupiah(round(menu["harga_dasar"] * 1.65))}')
+
+
+def harga_jual(menu):
+    return round(menu["harga_dasar"] * 1.65)
+
+
+def hitung_total_detail(keranjang):
+    return sum(item["sub_total"] for item in keranjang)
+
+
+def tampilkan_detail(keranjang):
+    for nomor, item in enumerate(keranjang, 1):
+        print(
+            f'{nomor}. {item["nama_hidangan"]} x{item["qty"]} '
+            f'@ {rupiah(item["harga_jual"])} = {rupiah(item["sub_total"])}'
+        )
+
+
+def hitung_biaya_metode(total, metode):
+    return round(total * metode["beban_persen"] / 100)
+
+
+def pilih_metode_pembayaran():
+    for item in metode_pembayaran:
+        print(f'{item["id"]}. {item["nama"]} ({item["beban_persen"]}%)')
+    while True:
+        try:
+            pilihan = int(input("Pilih metode pembayaran: "))
+            metode = cari_data(metode_pembayaran, pilihan)
+            if metode:
+                return metode
+            print("ID metode tidak tersedia.")
+        except ValueError:
+            print("Masukkan angka.")
+
+
+def tambah_detail(id_transaksi, menu, harga, qty):
+    from database import transaksi_detail
+    detail = {
+        "id": len(transaksi_detail) + 1,
+        "id_transaksi": id_transaksi,
+        "id_hidangan": menu["id_hidangan"],
+        "nama_hidangan": menu["nama_hidangan"],
+        "harga_jual": harga,
+        "qty": qty,
+        "sub_total": harga * qty,
+    }
+    transaksi_detail.append(detail)
 
 def pilih_penyajian():
     print("\n=== PILIH KATEGORI PENYAJIAN ===")
@@ -37,14 +101,14 @@ def proses_transaksi(user):
                 break
             print("Keranjang masih kosong. Pilih minimal satu hidangan.")
             continue
-        if not any(k["id"] == id_kat for k in _import_("database").kategori_hidangan):
+        if not any(k["id"] == id_kat for k in kategori_hidangan):
             print("Kategori tidak ditemukan.")
             continue
 
         tampilkan_hidangan(id_kat)
         try:
             id_menu = int(input("Pilih ID hidangan: "))
-            menu = next((m for m in _import_("database").hidangan
+            menu = next((m for m in hidangan
                          if m["id"] == id_menu and m["id_kategori"] == id_kat
                          and m["active"]), None)
             if not menu:

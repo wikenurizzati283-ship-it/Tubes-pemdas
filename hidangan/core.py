@@ -1,4 +1,4 @@
-from database import hidangan, kategori_hidangan, cari_data, rupiah
+from database import hidangan
 
 def ambil_hidangan(id_kategori=None):
     return [m for m in hidangan if m["active"] and

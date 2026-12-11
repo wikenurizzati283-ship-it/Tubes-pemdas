@@ -1,3 +1,6 @@
+from database import persentase_penyajian, kategori_perhitungan
+
+
 def ambil_persentase(id_penyajian):
     ids = [x["id_kategori_persentase"] for x in persentase_penyajian
            if x["id_kategori_penyajian"] == id_penyajian]

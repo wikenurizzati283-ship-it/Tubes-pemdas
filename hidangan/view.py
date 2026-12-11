@@ -1,3 +1,6 @@
+from database import hidangan, kategori_hidangan, cari_data, rupiah
+
+
 def tampilkan_hidangan(id_kategori=None):
     print("\n=== DAFTAR HIDANGAN ===")
     for menu in ambil_hidangan(id_kategori):
