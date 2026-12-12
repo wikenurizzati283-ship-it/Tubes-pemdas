@@ -21,23 +21,6 @@ def muat_modul(folder, nama_file="core.py"):
 def rupiah(nilai):
     return db.rupiah(nilai)
 
-
-def login():
-    kesempatan = 3
-    while kesempatan > 0:
-        print("\n=== LOGIN KASIR WARUNG HARATA ===")
-        username = input("Username: ").strip()
-        password = input("Password: ").strip()
-        for user in db.users:
-            if user["username"] == username and user["password"] == password:
-                role = db.cari_data(db.role, user["id_role"])
-                print(f"\nLogin berhasil. Selamat datang, {user['nama']}!")
-                return user, role
-        kesempatan -= 1
-        print(f"Username atau password salah. Sisa percobaan: {kesempatan}")
-    return None, None
-
-
 def tampilkan_hidangan(id_kategori=None):
     print("\n=== DAFTAR HIDANGAN ===")
     for menu in db.hidangan:
@@ -278,12 +261,9 @@ def menuutama(user, role):
 
 def main():
     print("APLIKASI KASIR WARUNG HARATA")
-    while True:
-        user, role = login()
-        if not user:
-            break
-        menuutama(user, role)
-
-
+    user_dummy = {"username": "kasir", "nama": "Kasir"}
+    role_dummy = {"id": 1, "nama": "Kasir"}
+    menuutama(user_dummy, role_dummy)
+    
 if __name__ == "__main__":
     main()
