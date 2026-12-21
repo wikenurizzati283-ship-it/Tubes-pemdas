@@ -1,0 +1,235 @@
+{
+  "transaksi": [
+    {
+      "id": 1,
+      "no_transaksi": "TR-20261212-001",
+      "tanggal": "2026-12-12",
+      "waktu": "22:06:19",
+      "id_user": 2,
+      "id_kategori_penyajian": 1,
+      "total_transaksi": 112200,
+      "total_biaya_layanan": 5610,
+      "total_pajak_restoran": 11781,
+      "biaya_metode": 0,
+      "total_bayar": 129591,
+      "id_metode_pembayaran": 1,
+      "uang": 200000,
+      "kembali": 70409
+    },
+    {
+      "id": 2,
+      "no_transaksi": "TR-20261212-002",
+      "tanggal": "2026-12-12",
+      "waktu": "22:09:32",
+      "id_user": 2,
+      "id_kategori_penyajian": 2,
+      "total_transaksi": 72600,
+      "total_biaya_layanan": 0,
+      "total_pajak_restoran": 7260,
+      "biaya_metode": 1597,
+      "total_bayar": 81457,
+      "id_metode_pembayaran": 3,
+      "uang": 81457,
+      "kembali": 0
+    },
+    {
+      "id": 3,
+      "no_transaksi": "TR-20261221-003",
+      "tanggal": "2026-12-21",
+      "waktu": "10:33:21",
+      "id_user": 2,
+      "id_kategori_penyajian": 1,
+      "total_transaksi": 148500,
+      "total_biaya_layanan": 7425,
+      "total_pajak_restoran": 15592,
+      "biaya_metode": 0,
+      "total_bayar": 171517,
+      "id_metode_pembayaran": 1,
+      "uang": 40000000,
+      "kembali": 39828483
+    },
+    {
+      "id": 4,
+      "no_transaksi": "TR-20261221-004",
+      "tanggal": "2026-12-21",
+      "waktu": "11:25:22",
+      "id_user": 2,
+      "id_kategori_penyajian": 1,
+      "total_transaksi": 26400,
+      "total_biaya_layanan": 1320,
+      "total_pajak_restoran": 2772,
+      "biaya_metode": 0,
+      "total_bayar": 30492,
+      "id_metode_pembayaran": 1,
+      "uang": 40000,
+      "kembali": 9508
+    },
+    {
+      "id": 5,
+      "no_transaksi": "TR-20261221-005",
+      "tanggal": "2026-12-21",
+      "waktu": "11:41:27",
+      "id_user": 2,
+      "id_kategori_penyajian": 1,
+      "total_transaksi": 8250,
+      "total_biaya_layanan": 412,
+      "total_pajak_restoran": 866,
+      "biaya_metode": 191,
+      "total_bayar": 9719,
+      "id_metode_pembayaran": 3,
+      "uang": 9719,
+      "kembali": 0
+    },
+    {
+      "id": 6,
+      "no_transaksi": "TR-20261221-006",
+      "tanggal": "2026-12-21",
+      "waktu": "11:53:59",
+      "id_user": 2,
+      "id_kategori_penyajian": 1,
+      "total_transaksi": 26400,
+      "total_biaya_layanan": 1320,
+      "total_pajak_restoran": 2772,
+      "biaya_metode": 610,
+      "total_bayar": 31102,
+      "id_metode_pembayaran": 3,
+      "uang": 31102,
+      "kembali": 0
+    },
+    {
+      "id": 7,
+      "no_transaksi": "TR-20261221-007",
+      "tanggal": "2026-12-21",
+      "waktu": "12:18:52",
+      "id_user": 2,
+      "id_kategori_penyajian": 2,
+      "total_transaksi": 36300,
+      "total_biaya_layanan": 0,
+      "total_pajak_restoran": 3630,
+      "biaya_metode": 0,
+      "total_bayar": 39930,
+      "id_metode_pembayaran": 1,
+      "uang": 40000,
+      "kembali": 70
+    }
+  ],
+  "transaksi_detail": [
+    {
+      "id": 1,
+      "id_transaksi": 1,
+      "id_hidangan": 1,
+      "nama_hidangan": "Mie Bangladesh",
+      "harga_jual": 29700,
+      "qty": 1,
+      "sub_total": 29700
+    },
+    {
+      "id": 2,
+      "id_transaksi": 1,
+      "id_hidangan": 32,
+      "nama_hidangan": "Squash Strawberry",
+      "harga_jual": 16500,
+      "qty": 1,
+      "sub_total": 16500
+    },
+    {
+      "id": 3,
+      "id_transaksi": 1,
+      "id_hidangan": 69,
+      "nama_hidangan": "Mix Platter (Kentang, Sosis, Nugget)",
+      "harga_jual": 33000,
+      "qty": 2,
+      "sub_total": 66000
+    },
+    {
+      "id": 4,
+      "id_transaksi": 2,
+      "id_hidangan": 2,
+      "nama_hidangan": "Mie Bangladesh + Telur Puding",
+      "harga_jual": 36300,
+      "qty": 2,
+      "sub_total": 72600
+    },
+    {
+      "id": 5,
+      "id_transaksi": 3,
+      "id_hidangan": 1,
+      "nama_hidangan": "Mie Bangladesh",
+      "harga_jual": 29700,
+      "qty": 1,
+      "sub_total": 29700
+    },
+    {
+      "id": 6,
+      "id_transaksi": 3,
+      "id_hidangan": 1,
+      "nama_hidangan": "Mie Bangladesh",
+      "harga_jual": 29700,
+      "qty": 1,
+      "sub_total": 29700
+    },
+    {
+      "id": 7,
+      "id_transaksi": 3,
+      "id_hidangan": 1,
+      "nama_hidangan": "Mie Bangladesh",
+      "harga_jual": 29700,
+      "qty": 1,
+      "sub_total": 29700
+    },
+    {
+      "id": 8,
+      "id_transaksi": 3,
+      "id_hidangan": 1,
+      "nama_hidangan": "Mie Bangladesh",
+      "harga_jual": 29700,
+      "qty": 1,
+      "sub_total": 29700
+    },
+    {
+      "id": 9,
+      "id_transaksi": 3,
+      "id_hidangan": 1,
+      "nama_hidangan": "Mie Bangladesh",
+      "harga_jual": 29700,
+      "qty": 1,
+      "sub_total": 29700
+    },
+    {
+      "id": 10,
+      "id_transaksi": 4,
+      "id_hidangan": 19,
+      "nama_hidangan": "GoodDay Capucino",
+      "harga_jual": 13200,
+      "qty": 2,
+      "sub_total": 26400
+    },
+    {
+      "id": 11,
+      "id_transaksi": 5,
+      "id_hidangan": 22,
+      "nama_hidangan": "Lemon Tea",
+      "harga_jual": 8250,
+      "qty": 1,
+      "sub_total": 8250
+    },
+    {
+      "id": 12,
+      "id_transaksi": 6,
+      "id_hidangan": 20,
+      "nama_hidangan": "GoodDay Frezze",
+      "harga_jual": 13200,
+      "qty": 2,
+      "sub_total": 26400
+    },
+    {
+      "id": 13,
+      "id_transaksi": 7,
+      "id_hidangan": 2,
+      "nama_hidangan": "Mie Bangladesh + Telur Puding",
+      "harga_jual": 36300,
+      "qty": 1,
+      "sub_total": 36300
+    }
+  ]
+}

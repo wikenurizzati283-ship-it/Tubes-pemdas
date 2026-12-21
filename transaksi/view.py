@@ -1,3 +1,6 @@
+from database import rupiah
+
+
 def tampilkan_struk(data, keranjang, penyajian, metode):
     print("\n" + "=" * 42)
     print("           WARUNG HARATA")

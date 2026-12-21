@@ -7,20 +7,22 @@ from database import (
     metode_pembayaran,
     cari_data,
     rupiah,
+    simpan_data_transaksi,
 )
+from transaksi.view import tampilkan_struk
 
 
 def tampilkan_kategori():
     print("\n=== KATEGORI HIDANGAN ===")
     for item in kategori_hidangan:
-        print(f'{item["id"]}. {item["nama"]}')
+        print(f'{item["id"]}. {item["nama_hidangan"]}')
 
 
 def tampilkan_hidangan(id_kategori):
     print("\n=== DAFTAR HIDANGAN ===")
     for menu in hidangan:
         if menu["active"] and menu["id_kategori"] == id_kategori:
-            print(f'{menu["id"]}. {menu["nama"]} | {rupiah(round(menu["harga_dasar"] * 1.65))}')
+            print(f'{menu["id"]}. {menu["nama_hidangan"]} | {rupiah(round(menu["harga_dasar"] * 1.65))}')
 
 
 def harga_jual(menu):
@@ -120,16 +122,16 @@ def proses_transaksi(user):
                 continue
             harga = harga_jual(menu)
             keranjang.append({
-                "id_hidangan": menu["id"], "nama_hidangan": menu["nama"],
+                "id_hidangan": menu["id"], "nama_hidangan": menu["nama_hidangan"],
                 "harga_jual": harga, "qty": qty, "sub_total": harga * qty
             })
-            print(f'{menu["nama"]} ditambahkan ke keranjang.')
+            print(f'{menu["nama_hidangan"]} ditambahkan ke keranjang.')
         except ValueError:
             print("ID dan jumlah harus berupa angka.")
 
     subtotal = hitung_total_detail(keranjang)
     print("\n========== RINGKASAN PESANAN ==========")
-    tampilkan_detail(keranjang, rupiah)
+    tampilkan_detail(keranjang)
     print("-" * 42)
     print("Subtotal:", rupiah(subtotal))
 
@@ -185,4 +187,5 @@ def proses_transaksi(user):
     transaksi.append(data)
     for item in keranjang:
         tambah_detail(nomor, item, item["harga_jual"], item["qty"])
+    simpan_data_transaksi()
     tampilkan_struk(data, keranjang, penyajian, metode)

@@ -5,7 +5,7 @@ def tambah_detail(id_transaksi, menu, harga, qty):
         "id": len(transaksi_detail) + 1,
         "id_transaksi": id_transaksi,
         "id_hidangan": menu["id"],
-        "nama_hidangan": menu["nama"],
+        "nama_hidangan": menu["nama_hidangan"],
         "harga_jual": harga,
         "qty": qty,
         "sub_total": harga * qty

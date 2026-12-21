@@ -13,5 +13,4 @@ def tampilkan_persentase(id_penyajian):
     ]
     for item in kategori_perhitungan:
         if item["id"] in ids:
-        print(f'{item["nama"]}: {item["persentase"]}%')
-        
+            print(f'{item["nama"]}: {item["persentase"]}%')
