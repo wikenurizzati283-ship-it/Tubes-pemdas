@@ -178,6 +178,16 @@ def proses_transaksi(user):
         "kembali": kembali,
     }
     db.transaksi.append(data)
+    for item in keranjang:
+        db.transaksi_detail.append({
+            "id": len(db.transaksi_detail) + 1,
+            "id_transaksi": nomor,
+            "id_hidangan": item["id_hidangan"],
+            "nama_hidangan": item["nama_hidangan"],
+            "harga_jual": item["harga_jual"],
+            "qty": item["qty"],
+            "sub_total": item["sub_total"],
+        })
 
     print("\n" + "=" * 42)
     print("           WARUNG HARATA")
@@ -204,44 +214,175 @@ def proses_transaksi(user):
     print("       Terima kasih sudah berkunjung!")
 
 
+def login():
+    print("=" * 45)
+    print("       PILIH JENIS AKUN")
+    print("=" * 45)
+    print("1. Kasir")
+    print("2. Admin")
+    while True:
+        pilihan_role = input("Pilih jenis akun: ").strip()
+        if pilihan_role in ("1", "2"):
+            id_role = 2 if pilihan_role == "1" else 1
+            break
+        print("Pilihan tidak tersedia. Masukkan 1 atau 2.")
+
+    nama_role = "Kasir" if id_role == 2 else "Admin"
+    print(f"\n=== LOGIN {nama_role.upper()} ===")
+    for kesempatan in range(3, 0, -1):
+        username = input("Username: ").strip()
+        password = input("Password: ").strip()
+        user = next(
+            (
+                item for item in db.users
+                if item["username"] == username
+                and item["password"] == password
+                and item["id_role"] == id_role
+            ),
+            None,
+        )
+        if user:
+            print(f"\nLogin berhasil sebagai {nama_role}: {user['nama']}")
+            return user
+        print(
+            f"Akun {nama_role.lower()} atau kata sandi salah. "
+            f"Sisa percobaan: {kesempatan - 1}"
+        )
+    print("Login gagal. Program dihentikan.")
+    return None
+
+
+def tampilkan_detail_transaksi():
+    print("\n=== DETAIL TRANSAKSI ===")
+    if not db.transaksi:
+        print("Belum ada transaksi.")
+        return
+
+    for data in db.transaksi:
+        print(
+            f"{data['id']}. {data['no_transaksi']} | {data['tanggal']} {data['waktu']} | "
+            f"{rupiah(data['total_bayar'])}"
+        )
+    try:
+        id_transaksi = int(input("Masukkan nomor transaksi: "))
+    except ValueError:
+        print("Nomor transaksi harus berupa angka.")
+        return
+
+    data = db.cari_data(db.transaksi, id_transaksi)
+    if not data:
+        print("Transaksi tidak ditemukan.")
+        return
+
+    penyajian = db.cari_data(db.kategori_penyajian, data["id_kategori_penyajian"])
+    metode = db.cari_data(db.metode_pembayaran, data["id_metode_pembayaran"])
+    kasir = db.cari_data(db.users, data["id_user"])
+    print("\n" + "-" * 42)
+    print("Nomor transaksi :", data["no_transaksi"])
+    print("Tanggal/waktu   :", f"{data['tanggal']} {data['waktu']}")
+    print("Kasir           :", kasir["nama"] if kasir else "-")
+    print("Penyajian       :", penyajian["nama"] if penyajian else "-")
+    print("Metode bayar    :", metode["nama"] if metode else "-")
+    for detail in db.transaksi_detail:
+        if detail["id_transaksi"] == id_transaksi:
+            print(
+                f"- {detail['nama_hidangan']} x{detail['qty']} "
+                f"@ {rupiah(detail['harga_jual'])} = {rupiah(detail['sub_total'])}"
+            )
+    print("-" * 42)
+    print("Subtotal        :", rupiah(data["total_transaksi"]))
+    print("Biaya layanan   :", rupiah(data["total_biaya_layanan"]))
+    print("Pajak restoran  :", rupiah(data["total_pajak_restoran"]))
+    print("Biaya metode    :", rupiah(data["biaya_metode"]))
+    print("Total bayar     :", rupiah(data["total_bayar"]))
+    print("Uang diterima   :", rupiah(data["uang"]))
+    print("Kembalian       :", rupiah(data["kembali"]))
+
+
+def tampilkan_detail_pengguna():
+    print("\n=== DETAIL PENGGUNA ===")
+    for user in db.users:
+        role = db.cari_data(db.role, user["id_role"])
+        print(
+            f"{user['id']}. {user['nama']} | Username: {user['username']} | "
+            f"Password: {user['password']} | Role: {role['nama']}"
+        )
+
+    try:
+        id_pengguna = int(input("Masukkan ID pengguna untuk detail: "))
+    except ValueError:
+        print("ID pengguna harus berupa angka.")
+        return
+
+    user = db.cari_data(db.users, id_pengguna)
+    if not user:
+        print("Pengguna tidak ditemukan.")
+        return
+
+    role = db.cari_data(db.role, user["id_role"])
+    print("\n" + "-" * 42)
+    print("ID pengguna :", user["id"])
+    print("Nama        :", user["nama"])
+    print("Username    :", user["username"])
+    print("Password    :", user["password"])
+    print("Role        :", role["nama"])
+
+
 def menu_utama(user):
     while True:
         print("\n" + "=" * 45)
         print("           MENU UTAMA - WARUNG HARATA")
         print("=" * 45)
-        print(f"Kasir: {user['nama']}")
-        print("1. Transaksi baru")
-        print("2. Data hidangan")
-        print("3. Data kategori hidangan")
-        print("4. Data kategori penyajian")
-        print("5. Data kategori perhitungan")
-        print("6. Metode pembayaran")
-        print("7. Riwayat transaksi")
-        print("8. Data role")
+        role = db.cari_data(db.role, user["id_role"])
+        print(f"{role['nama']}: {user['nama']}")
+        if user["id_role"] == 2:
+            print("1. Transaksi baru")
+            print("2. Data hidangan")
+            print("3. Data kategori hidangan")
+            print("4. Data kategori penyajian")
+            print("5. Data kategori perhitungan")
+            print("6. Metode pembayaran")
+            print("7. Riwayat transaksi")
+            print("8. Data role")
+        else:
+            print("1. Detail transaksi")
+            print("2. Detail pengguna")
+            print("3. Data hidangan")
+            print("4. Data kategori hidangan")
+            print("5. Data kategori penyajian")
+            print("6. Data kategori perhitungan")
+            print("7. Metode pembayaran")
+            print("8. Riwayat transaksi")
         print("0. Keluar")
 
         pilihan = input("Pilih menu: ").strip()
-        if pilihan == "1":
+        if user["id_role"] == 2 and pilihan == "1":
             proses_transaksi(user)
-        elif pilihan == "2":
+        elif user["id_role"] == 1 and pilihan == "1":
+            tampilkan_detail_transaksi()
+        elif pilihan == "2" and user["id_role"] == 1:
+            tampilkan_detail_pengguna()
+        elif pilihan == "2" and user["id_role"] == 2:
             tampilkan_hidangan()
-        elif pilihan == "3":
+        elif pilihan == "3" and user["id_role"] == 1:
+            tampilkan_hidangan()
+        elif (pilihan == "3" and user["id_role"] == 2) or (pilihan == "4" and user["id_role"] == 1):
             print("\n=== KATEGORI HIDANGAN ===")
             for item in db.kategori_hidangan:
                 print(f"{item['id']}. {item['nama']}")
-        elif pilihan == "4":
+        elif (pilihan == "4" and user["id_role"] == 2) or (pilihan == "5" and user["id_role"] == 1):
             print("\n=== KATEGORI PENYAJIAN ===")
             for item in db.kategori_penyajian:
                 print(f"{item['id']}. {item['nama']}")
-        elif pilihan == "5":
+        elif (pilihan == "5" and user["id_role"] == 2) or (pilihan == "6" and user["id_role"] == 1):
             print("\n=== KATEGORI PERHITUNGAN ===")
             for item in db.kategori_perhitungan:
-                print(f"{item['id']}. {item['nama']}: {item['persen']}%")
-        elif pilihan == "6":
+                print(f"{item['id']}. {item['nama']}: {item['persentase']}%")
+        elif (pilihan == "6" and user["id_role"] == 2) or (pilihan == "7" and user["id_role"] == 1):
             print("\n=== METODE PEMBAYARAN ===")
             for item in db.metode_pembayaran:
                 print(f"{item['id']}. {item['nama']} ({item['beban_persen']}%)")
-        elif pilihan == "7":
+        elif (pilihan == "7" and user["id_role"] == 2) or (pilihan == "8" and user["id_role"] == 1):
             print("\n=== RIWAYAT TRANSAKSI ===")
             if not db.transaksi:
                 print("Belum ada transaksi.")
@@ -250,29 +391,49 @@ def menu_utama(user):
                     f"{data['no_transaksi']} | {data['tanggal']} {data['waktu']} | "
                     f"{rupiah(data['total_bayar'])}"
                 )
-        elif pilihan == "8":
+        elif pilihan == "8" and user["id_role"] == 2:
             print("\n=== DATA ROLE ===")
             for item in db.role:
                 print(f"{item['id']}. {item['nama']}")
         elif pilihan == "0":
-            print("Program kasir ditutup.")
+            print("Logout dari akun.")
             break
         else:
             print("Pilihan tidak tersedia.")
 
 
+def sesi_kasir(user):
+    while True:
+        print(f"\n=== TRANSAKSI KASIR: {user['nama']} ===")
+        proses_transaksi(user)
+        pilihan = input(
+            "\n1. Layani pembeli berikutnya\n0. Logout\nPilih: "
+        ).strip()
+        if pilihan == "0":
+            print("Logout dari akun kasir.")
+            return
+        if pilihan != "1":
+            print("Pilihan tidak tersedia. Logout dari akun kasir.")
+            return
+
+
 def main():
     print("APLIKASI KASIR WARUNG HARATA")
-    kasir = next(user for user in db.users if user["id_role"] == 2)
     while True:
-        menu_utama(kasir)
-        pilihan = input("\n1. Layani pembeli berikutnya\n0. Keluar\nPilih: ").strip()
+        user = login()
+        if not user:
+            break
+        if user["id_role"] == 2:
+            sesi_kasir(user)
+        else:
+            menu_utama(user)
+        pilihan = input("\n1. Login akun lain\n0. Tutup program\nPilih: ").strip()
         if pilihan == "0":
-            print("Program kasir ditutup.")
             break
         if pilihan != "1":
-            print("Pilihan tidak tersedia. Program kasir ditutup.")
+            print("Pilihan tidak tersedia.")
             break
+    print("Program ditutup.")
 
 
 if __name__ == "__main__":
