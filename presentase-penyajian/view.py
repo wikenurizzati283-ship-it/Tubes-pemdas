@@ -1,5 +1,8 @@
-from database import kategori_penyajian
-from database import persentase_penyajian, kategori_perhitungan
+from database.core import (
+    kategori_penyajian,
+    persentase_penyajian,
+    kategori_perhitungan,
+)
 
 
 def tampilkan_persentase(id_penyajian):
@@ -13,5 +16,4 @@ def tampilkan_persentase(id_penyajian):
     ]
     for item in kategori_perhitungan:
         if item["id"] in ids:
-        print(f'{item["nama"]}: {item["persentase"]}%')
-        
+            print(f'{item["nama"]}: {item["persentase"]}%')

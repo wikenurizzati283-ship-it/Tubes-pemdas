@@ -1,11 +1,4 @@
-kategori_perhitungan = [
-    {"id": 1, "nama": "Target Profit", "persentase": 20},
-    {"id": 2, "nama": "Biaya Tenaga Kerja", "persentase": 20},
-    {"id": 3, "nama": "Biaya Operasional", "persentase": 25},
-    {"id": 4, "nama": "Komisi Order Online", "persentase": 20},
-    {"id": 5, "nama": "Biaya Layanan", "persentase": 5},
-    {"id": 6, "nama": "Pajak Restoran", "persentase": 10}
-]
+from database.core import kategori_perhitungan
 
 
 def get_all_kategori_perhitungan():

@@ -1,4 +1,4 @@
-from database import persentase_penyajian, kategori_perhitungan
+from database.core import persentase_penyajian, kategori_perhitungan
 
 
 def ambil_persentase(id_penyajian):

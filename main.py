@@ -1,7 +1,7 @@
 import importlib.util
 from pathlib import Path
 
-import database as db
+import database.view as db
 
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -20,22 +20,6 @@ def muat_modul(folder, nama_file="core.py"):
 
 def rupiah(nilai):
     return db.rupiah(nilai)
-
-
-def login():
-    kesempatan = 3
-    while kesempatan > 0:
-        print("\n=== LOGIN KASIR WARUNG HARATA ===")
-        username = input("Username: ").strip()
-        password = input("Password: ").strip()
-        for user in db.users:
-            if user["username"] == username and user["password"] == password:
-                role = db.cari_data(db.role, user["id_role"])
-                print(f"\nLogin berhasil. Selamat datang, {user['nama']}!")
-                return user, role
-        kesempatan -= 1
-        print(f"Username atau password salah. Sisa percobaan: {kesempatan}")
-    return None, None
 
 
 def tampilkan_hidangan(id_kategori=None):
@@ -163,7 +147,7 @@ def proses_transaksi(user):
     if metode["id"] == 1:
         while True:
             try:
-                uang = int(input("Uang diterima       : Rp"))
+                uang = int(input("Masukkan uang dari pembeli (Rp): "))
             except ValueError:
                 print("Masukkan nominal angka.")
                 continue
@@ -173,6 +157,7 @@ def proses_transaksi(user):
             kembali = uang - total
             break
 
+    print("Pembayaran diterima. Struk sedang dicetak...")
     nomor = len(db.transaksi) + 1
     from datetime import datetime
     sekarang = datetime.now()
@@ -219,12 +204,12 @@ def proses_transaksi(user):
     print("       Terima kasih sudah berkunjung!")
 
 
-def menuutama(user, role):
+def menu_utama(user):
     while True:
         print("\n" + "=" * 45)
         print("           MENU UTAMA - WARUNG HARATA")
         print("=" * 45)
-        print(f"User: {user['nama']} ({role['nama']})")
+        print(f"Kasir: {user['nama']}")
         print("1. Transaksi baru")
         print("2. Data hidangan")
         print("3. Data kategori hidangan")
@@ -233,7 +218,7 @@ def menuutama(user, role):
         print("6. Metode pembayaran")
         print("7. Riwayat transaksi")
         print("8. Data role")
-        print("0. Logout")
+        print("0. Keluar")
 
         pilihan = input("Pilih menu: ").strip()
         if pilihan == "1":
@@ -251,7 +236,7 @@ def menuutama(user, role):
         elif pilihan == "5":
             print("\n=== KATEGORI PERHITUNGAN ===")
             for item in db.kategori_perhitungan:
-                print(f"{item['id']}. {item['nama']}: {item['persentase']}%")
+                print(f"{item['id']}. {item['nama']}: {item['persen']}%")
         elif pilihan == "6":
             print("\n=== METODE PEMBAYARAN ===")
             for item in db.metode_pembayaran:
@@ -270,7 +255,7 @@ def menuutama(user, role):
             for item in db.role:
                 print(f"{item['id']}. {item['nama']}")
         elif pilihan == "0":
-            print("Anda sudah logout.")
+            print("Program kasir ditutup.")
             break
         else:
             print("Pilihan tidak tersedia.")
@@ -278,11 +263,16 @@ def menuutama(user, role):
 
 def main():
     print("APLIKASI KASIR WARUNG HARATA")
+    kasir = next(user for user in db.users if user["id_role"] == 2)
     while True:
-        user, role = login()
-        if not user:
+        menu_utama(kasir)
+        pilihan = input("\n1. Layani pembeli berikutnya\n0. Keluar\nPilih: ").strip()
+        if pilihan == "0":
+            print("Program kasir ditutup.")
             break
-        menuutama(user, role)
+        if pilihan != "1":
+            print("Pilihan tidak tersedia. Program kasir ditutup.")
+            break
 
 
 if __name__ == "__main__":
